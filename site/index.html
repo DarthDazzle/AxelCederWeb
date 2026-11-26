@@ -56,7 +56,7 @@ figcaption{font-size:.8rem;color:var(--mute);margin-top:.5rem}
 .legend li:is(:hover,:focus-visible){color:var(--fg)}
 .legend i{display:inline-block;width:.7em;height:.7em;border-radius:2px;margin-right:.45em;vertical-align:.02em}
 .lg-ang i{background:var(--ang)}.lg-vel i{background:#009e73}.lg-force i{background:#e69e66}.lg-bell i{background:#66aad1}
-video{display:block;width:100%;height:auto;border-radius:6px;background:#1c1d22}
+.anim{display:block;width:100%;height:auto;border-radius:6px;background:#1c1d22}
 @media (prefers-reduced-motion:reduce){.hero *,main{animation:none!important;transition:none!important}}
 ol{list-style:none;padding:0;margin:0}
 li{margin:0 0 1.4rem}
@@ -84,9 +84,13 @@ li{margin:0 0 1.4rem}
   <p>I work on real-time state estimation for articulated heavy vehicles. Several quantities that decide whether a tractor-semitrailer stays stable are not measured on production trucks: the coupling force at the fifth wheel, the articulation angle between the units, and the lateral velocity of each unit. I estimate them from the sensors a truck already carries, using Bayesian filters that also report how uncertain each estimate is, and I test whether that reported uncertainty is consistent with the actual error.</p>
   <p>Next up: longer combinations. An A-double, a tractor pulling two semitrailers, has three coupling points and two more units to keep track of.</p>
   <figure>
-    <video controls muted loop playsinline preload="none" poster="media/adouble.webp" width="1280" height="720">
-      <source src="media/adouble.mp4" type="video/mp4">
-    </video>
+    <!-- Animated AVIF rather than <video>: images share the page's colour pipeline, so the
+         background matches exactly; video colour varies with the player and GPU. -->
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="media/adouble.webp">
+      <source srcset="media/adouble.avif" type="image/avif">
+      <img class="anim" src="media/adouble.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Simulated A-double driving with estimated trailer poses drawn over the true ones, and plots of lateral velocity and hitch angle.">
+    </picture>
     <figcaption>Work in progress: an A-double in simulation, 2&times; speed. Estimated trailer poses (dashed), lateral velocities and hitch angle against the true values.</figcaption>
   </figure>
   <p>The work is carried out together with Volvo Group and funded by Vinnova (FFI).</p>
